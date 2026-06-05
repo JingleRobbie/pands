@@ -91,6 +91,7 @@ CREATE TABLE IF NOT EXISTS work_orders (
   branch        VARCHAR(50) NOT NULL DEFAULT '',
   ship_date     DATE NULL,
   ship_asap     TINYINT(1) NOT NULL DEFAULT 0,
+  order_type    ENUM('STANDARD','STOCK','NON_PRODUCTION') NOT NULL DEFAULT 'STANDARD',
   status        ENUM('OPEN','COMPLETE','CANCELLED') DEFAULT 'OPEN',
   created_by    INT,
   created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -327,3 +328,27 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 );
 
 INSERT IGNORE INTO app_users (id, display_name, role) VALUES (1, 'Admin', 'admin');
+
+-- Mark all migrations baked into this schema as already applied so setup-after-pull.ps1 skips them.
+INSERT IGNORE INTO schema_migrations (migration) VALUES
+  ('001_production_run_groups.sql'),
+  ('002_shipping.sql'),
+  ('003_contacts.sql'),
+  ('004_wo_address.sql'),
+  ('005_wo_accessories.sql'),
+  ('006_wo_tab_type.sql'),
+  ('007_ledger_inventory.sql'),
+  ('008_inventory_effective_date.sql'),
+  ('009_consumption_reversal.sql'),
+  ('010_raw_roll_lookup.sql'),
+  ('011_cut_down_number.sql'),
+  ('012_field_instructions.sql'),
+  ('013_schema_migrations.sql'),
+  ('013_ship_date_nullable_asap.sql'),
+  ('014_ship_asap.sql'),
+  ('015_dark_mode.sql'),
+  ('016_customer_po.sql'),
+  ('017_pebs.sql'),
+  ('018_raw_roll_pebs.sql'),
+  ('019_raw_roll_unique.sql'),
+  ('020_order_type.sql');

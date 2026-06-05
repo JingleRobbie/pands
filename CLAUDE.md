@@ -261,6 +261,15 @@ fmtDate('2026-04-07'); // → "Apr 7, 2026"
 fmtSqft(12345); // → "12,345"
 ```
 
+### Adding a Migration
+
+Every migration must be accompanied by updates to `db/schema.sql` **in the same commit**:
+
+1. Apply the schema change directly to the relevant `CREATE TABLE` block in `db/schema.sql` so fresh installs are always current.
+2. Append the new migration filename (with `.sql` extension) to the `INSERT IGNORE INTO schema_migrations` block at the bottom of `db/schema.sql` so `setup-after-pull.ps1` skips it on fresh installs.
+
+Omitting either step breaks one of the two install paths: skipping (1) breaks fresh installs; skipping (2) causes `setup-after-pull.ps1` to re-attempt the migration on a fresh install and fail with a duplicate-column error.
+
 ### Adding a New SKU
 
 Edit `scripts/seed-skus.js` — add an entry with a unique `sku_code`, `thickness`, `width`, and `sort_order`. Then run `npm run seed`.
