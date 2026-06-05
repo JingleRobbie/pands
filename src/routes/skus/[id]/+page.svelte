@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { skuLabel } from '$lib/utils.js';
 	let { data, form } = $props();
-	const { sku } = data;
+	const sku = $derived(data.sku);
 </script>
 
 <svelte:head><title>{skuLabel(sku.display_label, sku.pebs)} - PandS</title></svelte:head>

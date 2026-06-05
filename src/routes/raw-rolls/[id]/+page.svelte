@@ -1,7 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	let { data, form } = $props();
-	const { roll } = data;
+	const roll = $derived(data.roll);
 </script>
 
 <svelte:head><title>{roll.vendor} {roll.thickness_in}"×{roll.width_in}" - PandS</title></svelte:head>

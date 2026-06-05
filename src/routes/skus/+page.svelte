@@ -3,7 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { skuLabel } from '$lib/utils.js';
 	let { data } = $props();
-	const isAdmin = data.appUser?.role === 'admin';
+	const isAdmin = $derived(data.appUser?.role === 'admin');
 	const created = $derived($page.url.searchParams.get('created'));
 </script>
 

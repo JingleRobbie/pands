@@ -171,6 +171,21 @@ $effect(() => {
 
 `$state` arrays: reassign to trigger reactivity (`lines = [...lines, newItem]`) or mutate in place (both work in Svelte 5).
 
+**Never derive from `$props()` using plain `const`** — it only captures the initial value. Always use `$derived()`.
+
+```javascript
+// BAD - isAdmin and sku won't update if data changes
+let { data } = $props();
+const isAdmin = data.appUser?.role === 'admin';
+const { sku } = data;
+
+// GOOD
+const isAdmin = $derived(data.appUser?.role === 'admin');
+const sku = $derived(data.sku);
+```
+
+Svelte's compiler emits a `state_referenced_locally` warning for this mistake.
+
 ### Database Patterns
 
 ```javascript
