@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 
@@ -33,7 +34,7 @@ export const actions = {
 				[display_label, r_value, sort_order, is_active, pebs, id]
 			);
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		return { success: true };
 	},

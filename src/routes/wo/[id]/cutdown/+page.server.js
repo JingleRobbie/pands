@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/auth.js';
@@ -56,7 +57,7 @@ export const actions = {
 		try {
 			await scheduleCutDown(billingLineId, vendor, runDate, locals.appUser.id);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		return { success: true };
 	},
@@ -75,7 +76,7 @@ export const actions = {
 		try {
 			await scheduleCutDownGroup(parseInt(params.id), items, runDate, locals.appUser.id);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		return { success: true };
 	},
@@ -88,7 +89,7 @@ export const actions = {
 		try {
 			await deleteCutDown(cutDownId);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		return { success: true };
 	},

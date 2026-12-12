@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { db } from '$lib/db.js';
 import { safeReturnTo, withReturnTo } from '$lib/navigation.js';
@@ -57,7 +58,7 @@ export const actions = {
 				locals.appUser.id
 			);
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		redirect(303, withReturnTo(`/shipments/${params.id}`, returnTo));
 	},

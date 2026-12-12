@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { db } from '$lib/db.js';
 import { createNPO } from '$lib/services/npo.js';
@@ -58,7 +59,7 @@ export const actions = {
 				locals.appUser.id
 			));
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		redirect(303, `/npo/${woId}`);
 	},

@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail } from '@sveltejs/kit';
 import { confirmRun, deleteRun } from '$lib/services/runs.js';
@@ -48,7 +49,7 @@ export const actions = {
 					});
 				}
 			} catch (err) {
-				return fail(400, { error: err.message });
+				return fail(400, { error: userErrorMessage(err) });
 			}
 		}
 
@@ -64,7 +65,7 @@ export const actions = {
 		try {
 			await deleteRun(runId);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		return { deleted: true };
 	},

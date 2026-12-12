@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { safeReturnTo, withReturnTo } from '$lib/navigation.js';
 import { error, fail, redirect } from '@sveltejs/kit';
@@ -146,7 +147,7 @@ export const actions = {
 			await conn.commit();
 		} catch (err) {
 			await conn.rollback();
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		} finally {
 			conn.release();
 		}
