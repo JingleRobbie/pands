@@ -16,10 +16,11 @@
 	let selectedAddressId = $state('');
 	let saveToBook = $state(false);
 
-	// Picking a saved address copies it into the form fields.
-	$effect(() => {
-		if (!selectedAddressId) return;
-		const addr = savedAddresses.find((a) => String(a.id) === selectedAddressId);
+	// Picking a saved address copies it into the form fields. This runs from the
+	// select's change event rather than an $effect, so a later refresh of page data
+	// (e.g. after a failed submit) doesn't overwrite fields the user has edited.
+	function applySavedAddress(id) {
+		const addr = savedAddresses.find((a) => String(a.id) === id);
 		if (!addr) return;
 		ship_to_name = addr.ship_to_name ?? '';
 		ship_addr1 = addr.addr1 ?? '';
@@ -27,7 +28,7 @@
 		ship_city = addr.city ?? '';
 		ship_state = addr.state ?? '';
 		ship_zip = addr.zip ?? '';
-	});
+	}
 </script>
 
 <div class="p-6 max-w-2xl">
@@ -46,7 +47,12 @@
 		{#if savedAddresses.length > 0}
 			<div class="card card-body">
 				<label for="addr-picker" class="form-label">Pick a saved address</label>
-				<select id="addr-picker" class="form-select" bind:value={selectedAddressId}>
+				<select
+					id="addr-picker"
+					class="form-select"
+					bind:value={selectedAddressId}
+					onchange={(e) => applySavedAddress(e.currentTarget.value)}
+				>
 					<option value="">- choose saved address -</option>
 					{#each savedAddresses as a (a.id)}
 						<option value={String(a.id)}>{a.nickname}</option>
@@ -104,7 +110,12 @@
 				</div>
 				<div>
 					<label for="ship_zip" class="form-label">Zip</label>
-					<input id="ship_zip" name="ship_zip" class="form-input w-24" bind:value={ship_zip} />
+					<input
+						id="ship_zip"
+						name="ship_zip"
+						class="form-input w-24"
+						bind:value={ship_zip}
+					/>
 				</div>
 			</div>
 		</div>
