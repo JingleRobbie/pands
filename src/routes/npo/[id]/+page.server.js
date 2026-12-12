@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { error, fail } from '@sveltejs/kit';
 import { db } from '$lib/db.js';
 import { addNPOLine, removeNPOLine } from '$lib/services/npo.js';
@@ -89,7 +90,7 @@ export const actions = {
 				sqft,
 			});
 		} catch (err) {
-			return fail(500, { addError: err.message });
+			return fail(500, { addError: userErrorMessage(err) });
 		}
 		return {};
 	},
@@ -103,7 +104,7 @@ export const actions = {
 		try {
 			await removeNPOLine(woId, lineId);
 		} catch (err) {
-			return fail(400, { removeError: err.message });
+			return fail(400, { removeError: userErrorMessage(err) });
 		}
 		return {};
 	},

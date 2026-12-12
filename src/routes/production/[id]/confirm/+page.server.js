@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { confirmRun } from '$lib/services/runs.js';
 import { getMatrixDataForSkus } from '$lib/services/inventory.js';
@@ -30,7 +31,7 @@ export const actions = {
 		try {
 			await confirmRun(Number(params.id), rollsActual, locals.appUser?.id);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		redirect(303, returnTo);
 	},

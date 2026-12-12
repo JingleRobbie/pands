@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/auth.js';
@@ -84,7 +85,7 @@ export const actions = {
 		try {
 			await reconcileBillingLine(billingLineId, updates, locals.appUser.id);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		redirect(303, `/wo/${params.id}/diff`);
 	},
@@ -106,7 +107,7 @@ export const actions = {
 		try {
 			await splitBillingLine(billingLineId, newLines, locals.appUser.id);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 		redirect(303, `/wo/${params.id}/diff`);
 	},

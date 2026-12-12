@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 
@@ -38,7 +39,7 @@ export const actions = {
 			);
 		} catch (err) {
 			if (err.code === 'ER_DUP_ENTRY') return fail(400, { error: 'A record for that vendor/thickness/width already exists.' });
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		return { success: true };
 	},

@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { fail, redirect } from '@sveltejs/kit';
 import bcrypt from 'bcryptjs';
@@ -36,7 +37,7 @@ export const actions = {
 			if (err.code === 'ER_DUP_ENTRY') {
 				return fail(400, { createError: 'A user with that name already exists.' });
 			}
-			return fail(500, { createError: err.message });
+			return fail(500, { createError: userErrorMessage(err) });
 		}
 		return { created: true };
 	},

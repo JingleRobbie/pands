@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { getMatrixDataForSkus } from '$lib/services/inventory.js';
@@ -73,7 +74,7 @@ export const actions = {
 		try {
 			await unreceivePoLines(Number(params.id), lineIds, locals.appUser.id);
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 
 		redirect(303, withReturnTo(`/po/${params.id}`, returnTo));

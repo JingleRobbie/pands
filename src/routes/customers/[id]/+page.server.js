@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { fail, error } from '@sveltejs/kit';
 import { getCustomer, updateCustomer } from '$lib/services/customers.js';
 import { db } from '$lib/db.js';
@@ -23,7 +24,7 @@ export const actions = {
 		try {
 			await updateCustomer(params.id, { name, phone: data.get('phone') });
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		return { success: true };
 	},

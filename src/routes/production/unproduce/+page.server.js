@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { safeReturnTo, withReturnTo } from '$lib/navigation.js';
 import { unproduceRun } from '$lib/services/runs.js';
@@ -91,7 +92,7 @@ export const actions = {
 		try {
 			await unproduceRun(runId, rollsToUnproduce, locals.appUser.id);
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 
 		redirect(

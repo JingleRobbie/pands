@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { getShipment, revertShipment } from '$lib/services/shipping.js';
 import { requireAdmin } from '$lib/auth.js';
@@ -25,7 +26,7 @@ export const actions = {
 		try {
 			await revertShipment(params.id);
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		redirect(303, withReturnTo(`/shipments/${params.id}?reverted=1`, returnTo));
 	},

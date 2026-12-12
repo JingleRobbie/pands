@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { fail } from '@sveltejs/kit';
 import xlsx from 'xlsx';
 import { db } from '$lib/db.js';
@@ -350,7 +351,7 @@ export const actions = {
 			return { success: true, created, updated, cancelled };
 		} catch (err) {
 			await conn.rollback();
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		} finally {
 			conn.release();
 		}

@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { fail } from '@sveltejs/kit';
 import { db } from '$lib/db.js';
 import { requireAdmin } from '$lib/auth.js';
@@ -147,7 +148,7 @@ export const actions = {
 			try {
 				tabType = normalizeTabType(ln.facing, ln.tab_type, ln.row);
 			} catch (err) {
-				errors.push(err.message);
+				errors.push(userErrorMessage(err));
 				continue;
 			}
 
@@ -237,7 +238,7 @@ export const actions = {
 		try {
 			normalizeAcceptedPreviewLines(preview, accepted);
 		} catch (err) {
-			return fail(400, { error: err.message });
+			return fail(400, { error: userErrorMessage(err) });
 		}
 
 		const conn = await db.getConnection();
@@ -382,7 +383,7 @@ export const actions = {
 			return { success: true, created, updated };
 		} catch (err) {
 			await conn.rollback();
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		} finally {
 			conn.release();
 		}

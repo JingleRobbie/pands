@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { getAllCustomers } from '$lib/services/customers.js';
@@ -417,7 +418,7 @@ export const actions = {
 		try {
 			await deleteBranchLine(lineId, parseInt(params.id), locals.appUser.id);
 		} catch (err) {
-			return fail(400, { branchError: err.message });
+			return fail(400, { branchError: userErrorMessage(err) });
 		}
 
 		redirect(303, `/wo/${params.id}`);

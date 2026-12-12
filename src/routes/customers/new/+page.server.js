@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { db } from '$lib/db.js';
 import { createCustomer } from '$lib/services/customers.js';
@@ -23,7 +24,7 @@ export const actions = {
 				]);
 			}
 		} catch (err) {
-			return fail(500, { error: err.message, woId });
+			return fail(500, { error: userErrorMessage(err), woId });
 		}
 		redirect(303, woId ? `/wo/${woId}?customer_created=1` : `/customers`);
 	},

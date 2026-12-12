@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { fail, redirect, error } from '@sveltejs/kit';
 import { db } from '$lib/db.js';
 import { createShipment } from '$lib/services/shipping.js';
@@ -92,7 +93,7 @@ export const actions = {
 				rollsMap
 			));
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		redirect(303, `/wo/${woId}?shipment_created=${shipmentId}`);
 	},

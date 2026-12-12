@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { safeReturnTo, withReturnTo } from '$lib/navigation.js';
 import { error, fail, redirect } from '@sveltejs/kit';
@@ -106,7 +107,7 @@ export const actions = {
 		try {
 			await scheduleGroup(Number(params.id), items, runDate, locals.appUser?.id);
 		} catch (err) {
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 
 		redirect(303, withReturnTo(`/wo/${params.id}`, returnTo));

@@ -1,3 +1,4 @@
+import { userErrorMessage } from '$lib/errors.js';
 import { db } from '$lib/db.js';
 import { fail, redirect } from '@sveltejs/kit';
 
@@ -30,7 +31,7 @@ export const actions = {
 			);
 		} catch (err) {
 			if (err.code === 'ER_DUP_ENTRY') return fail(400, { error: `SKU code "${sku_code}" already exists.` });
-			return fail(500, { error: err.message });
+			return fail(500, { error: userErrorMessage(err) });
 		}
 		redirect(303, `/skus?created=${encodeURIComponent(sku_code)}`);
 	},
