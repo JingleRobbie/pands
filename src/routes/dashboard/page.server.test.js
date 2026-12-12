@@ -37,7 +37,7 @@ describe('dashboard page', () => {
 		db.query.mockReset();
 	});
 
-	it('loads every overdue and unscheduled list for the current user', async () => {
+	it('loads every shop-wide overdue and unscheduled list', async () => {
 		const appUser = { id: 7, role: 'user' };
 		const lists = [
 			[{ id: 1, po_number: 'PO-1' }],
