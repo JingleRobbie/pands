@@ -1,5 +1,5 @@
 -- Migration 014: Add ship_asap flag to work_orders
--- (ship_date nullable was also added in 013; this guards against duplicate runs)
+-- (ship_date nullable is handled by 021_ship_date_nullable.sql; this guards against duplicate runs)
 -- Run against existing pands database:
 --   npm run migrate 014_ship_asap.sql
 

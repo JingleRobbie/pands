@@ -344,11 +344,11 @@ INSERT IGNORE INTO schema_migrations (migration) VALUES
   ('011_cut_down_number.sql'),
   ('012_field_instructions.sql'),
   ('013_schema_migrations.sql'),
-  ('013_ship_date_nullable_asap.sql'),
   ('014_ship_asap.sql'),
   ('015_dark_mode.sql'),
   ('016_customer_po.sql'),
   ('017_pebs.sql'),
   ('018_raw_roll_pebs.sql'),
   ('019_raw_roll_unique.sql'),
-  ('020_order_type.sql');
+  ('020_order_type.sql'),
+  ('021_ship_date_nullable.sql');
