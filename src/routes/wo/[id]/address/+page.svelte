@@ -16,23 +16,17 @@
 	let selectedAddressId = $state('');
 	let saveToBook = $state(false);
 
-	// TODO(human): When selectedAddressId changes, find the matching address in
-	// savedAddresses and update all field state variables above.
-	// savedAddresses is an array of objects with: id, nickname, ship_to_name,
-	// addr1, addr2, city, state, zip
-	// selectedAddressId is a string (the id from the <select>).
-	// Hint: use $effect(() => { ... }) - it re-runs whenever selectedAddressId changes.
-	// If selectedAddressId is empty string, do nothing.
+	// Picking a saved address copies it into the form fields.
 	$effect(() => {
 		if (!selectedAddressId) return;
 		const addr = savedAddresses.find((a) => String(a.id) === selectedAddressId);
 		if (!addr) return;
-		ship_to_name = addr.ship_to_name;
-		ship_addr1 = addr.addr1;
-		ship_addr2 = addr.addr2;
-		ship_city = addr.city;
-		ship_state = addr.state;
-		ship_zip = addr.zip;
+		ship_to_name = addr.ship_to_name ?? '';
+		ship_addr1 = addr.addr1 ?? '';
+		ship_addr2 = addr.addr2 ?? '';
+		ship_city = addr.city ?? '';
+		ship_state = addr.state ?? '';
+		ship_zip = addr.zip ?? '';
 	});
 </script>
 
