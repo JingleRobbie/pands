@@ -83,6 +83,17 @@ describe('new SKU page', () => {
 		);
 	});
 
+	it('URL-encodes a SKU code with special characters in the redirect', async () => {
+		db.query.mockResolvedValueOnce([{}]);
+		const entries = VALID.map(([k, v]) => [k, k === 'sku_code' ? '3048 P&S/R' : v]);
+
+		await expect(submit(entries)).rejects.toEqual({
+			type: 'redirect',
+			status: 303,
+			location: '/skus?created=3048%20P%26S%2FR',
+		});
+	});
+
 	it('defaults sort order to 0 and a blank R-value to null', async () => {
 		db.query.mockResolvedValueOnce([{}]);
 		const entries = VALID.map(([k, v]) => [

@@ -15,7 +15,7 @@ describe('SKU list load', () => {
 		vi.clearAllMocks();
 	});
 
-	it('loads every row from material_skus in display order', async () => {
+	it('loads every row from material_skus with the display-order ORDER BY', async () => {
 		const skus = [{ id: 1 }, { id: 2 }];
 		db.query.mockResolvedValueOnce([skus]);
 

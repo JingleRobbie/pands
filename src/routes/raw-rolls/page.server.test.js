@@ -15,7 +15,7 @@ describe('raw roll list load', () => {
 		vi.clearAllMocks();
 	});
 
-	it('loads every row from raw_roll_lookup in display order', async () => {
+	it('loads every row from raw_roll_lookup with the display-order ORDER BY', async () => {
 		const rolls = [{ id: 1 }, { id: 2 }];
 		db.query.mockResolvedValueOnce([rolls]);
 
